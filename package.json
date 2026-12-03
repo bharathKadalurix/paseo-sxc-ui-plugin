@@ -1,0 +1,13 @@
+{
+  "name": "paseo-sxc-ui-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@getpaseo/plugin": "0.17.0-beta.1",
+    "typescript": "~5.9.3"
+  }
+}

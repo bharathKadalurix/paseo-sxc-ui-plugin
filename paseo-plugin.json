@@ -1,0 +1,6 @@
+{
+  "id": "paseo-sxc-ui-plugin",
+  "name": "SeveralX UI",
+  "description": "SeveralX theme, logo and navy sidebar, and a simpler home screen focused on adding projects.",
+  "requirements": { "paseo": ">=0.16.0" }
+}
