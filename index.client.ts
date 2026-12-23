@@ -66,6 +66,9 @@ ${SIDEBAR} {
   color: #c9d1e6;
 }
 
+/* Paseo's rows are <button>s, which browsers draw in black text unless told to inherit. */
+${SIDEBAR} button { color: inherit; }
+
 /* Icons carry their color as an attribute, not a variable, so they follow the row's text color.
    Known limit: an icon stroked in a status color turns the row's color too. */
 ${SIDEBAR} svg[stroke]:not([stroke="none"]),
