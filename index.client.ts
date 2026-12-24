@@ -14,8 +14,8 @@ const HIDDEN_TEST_IDS = [
 // The left sidebar is the element whose direct child is its footer.
 const SIDEBAR = 'div:has(> [data-testid="sidebar-footer"])';
 
-// The empty strip Paseo keeps above the sidebar's first row. It becomes the logo header.
-const SIDEBAR_TOP_STRIP = '[data-testid="sidebar-nav-drag-strip"]';
+// The empty space in the sidebar's top row, right of the toggle button. It holds the logo.
+const LOGO_SLOT = `${SIDEBAR} [data-testid="menu-button"] + div`;
 
 // Paseo's own logo has no test ID. Its 700x700 viewBox is the only one of that size in the app.
 const PASEO_LOGO = 'svg[viewBox="0 0 700 700"]';
@@ -81,24 +81,26 @@ ${SIDEBAR} [aria-selected="true"] {
   color: #ffc25e;
 }
 
-/* Logo header: h-16 px-4 border-b, 32px mark, gap-2, then the two-color wordmark.
-   !important where Paseo sets the same property on the strip. */
-${SIDEBAR_TOP_STRIP} {
-  flex-direction: row !important;
-  align-items: center;
-  height: 64px !important;
-  margin-bottom: 8px;
-  padding-left: 56px;
-  border-bottom: 1px solid #25345a;
-  background: url("${MARK_PNG}") 16px center / 32px no-repeat;
-  font-size: 16px;
+/* Paseo's fade under the top row takes its color from the theme's white sidebar. */
+${SIDEBAR} [data-testid="sidebar-top-scrim"] stop { stop-color: #14213d; }
+
+/* Logo: 24px mark, gap-2, then the two-color wordmark. A narrow sidebar cuts it off. */
+${LOGO_SLOT} {
+  display: block;
+  height: 24px;
+  margin-left: 8px;
+  padding-left: 32px;
+  overflow: hidden;
+  background: url("${MARK_PNG}") left center / 24px no-repeat;
+  font-family: var(--paseo-ui-font);
+  font-size: 14px;
   font-weight: 800;
-  line-height: 1;
+  line-height: 24px;
   letter-spacing: 0.025em;
   white-space: pre;
 }
-${SIDEBAR_TOP_STRIP}::before { content: "Several "; color: #ffffff; }
-${SIDEBAR_TOP_STRIP}::after { content: "Consulting"; color: #ffc25e; }
+${LOGO_SLOT}::before { content: "Several "; color: #ffffff; }
+${LOGO_SLOT}::after { content: "Consulting"; color: #ffc25e; }
 `;
 
 // The theme is the app's light surface: canvas page, white cards and panels, ink text, line
